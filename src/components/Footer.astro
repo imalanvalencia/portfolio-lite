@@ -2,18 +2,24 @@
 const socialLinks = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/helloayushi",
+    href: "https://linkedin.com/in/imalanvalencia",
     icon: "linkedin",
   },
   {
-    label: "Resume",
-    href: "/about#resume",
+    label: "CV",
+    href: "/Alan Smith Valencia Izquierdo - CV 2026-08-26-1.pdf",
+    download: true,
     icon: "resume",
   },
   {
     label: "GitHub",
-    href: "https://github.com/helloayushisharma",
+    href: "https://github.com/imalanvalencia",
     icon: "github",
+  },
+  {
+    label: "Email",
+    href: "mailto:contacto@alanvalencia.es",
+    icon: "email",
   },
 ];
 ---
@@ -27,6 +33,7 @@ const socialLinks = [
           href={link.href}
           target={link.href.startsWith("http") ? "_blank" : undefined}
           rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          download={link.download ? "" : undefined}
           class="text-text-muted hover:text-text transition-colors"
           aria-label={link.label}
         >
@@ -43,6 +50,11 @@ const socialLinks = [
           {link.icon === "resume" && (
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          )}
+          {link.icon === "email" && (
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           )}
         </a>
