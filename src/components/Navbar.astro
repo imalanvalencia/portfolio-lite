@@ -1,0 +1,72 @@
+---
+const navLinks = [
+  { label: "Art", href: "/art" },
+  { label: "About Me", href: "/about" },
+  { label: "Resume", href: "/about#resume" },
+];
+
+const artSubLinks = [
+  { label: "Explorations", href: "/art#explorations" },
+  { label: "AI", href: "/art#ai" },
+  { label: "Fun", href: "/art#fun" },
+  { label: "Paint", href: "/art#paint" },
+  { label: "Pottery", href: "/art#pottery" },
+];
+---
+
+<header class="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
+  <nav class="mx-auto max-w-[1200px] px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-lg font-semibold tracking-tight hover:text-accent transition-colors">
+      Alan Valencia
+    </a>
+
+    {/* Desktop links */}
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <li class="relative group">
+          <a href={link.href} class="text-sm text-text-muted hover:text-text transition-colors">
+            {link.label}
+          </a>
+          {link.label === "Art" && (
+            <ul class="absolute left-0 top-full mt-2 w-40 bg-card rounded-xl shadow-lg border border-border py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              {artSubLinks.map((sub) => (
+                <li>
+                  <a href={sub.href} class="block px-4 py-1.5 text-xs text-text-muted hover:text-text hover:bg-bg transition-colors">
+                    {sub.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    {/* Mobile hamburger */}
+    <details class="md:hidden relative">
+      <summary class="list-none cursor-pointer p-2 -mr-2 text-text-muted hover:text-text">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </summary>
+      <div class="absolute right-0 top-full mt-2 w-56 bg-card rounded-xl shadow-lg border border-border py-2">
+        {navLinks.map((link) => (
+          <div>
+            <a href={link.href} class="block px-4 py-2 text-sm text-text-muted hover:text-text hover:bg-bg transition-colors">
+              {link.label}
+            </a>
+            {link.label === "Art" && (
+              <div class="pl-6">
+                {artSubLinks.map((sub) => (
+                  <a href={sub.href} class="block px-4 py-1 text-xs text-text-muted hover:text-text hover:bg-bg transition-colors">
+                    {sub.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </details>
+  </nav>
+</header>

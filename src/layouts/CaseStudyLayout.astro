@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  coverMobile: string;
+  coverDesktop?: string;
+  tags: string[];
+  metrics: { label: string; value: string }[];
+}
+
+const { title, description, coverMobile, coverDesktop, tags, metrics } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Alan Valencia`} description={description}>
+  <Navbar />
+  <main class="mx-auto max-w-[873px] px-6 py-12">
+    {/* Back link */}
+    <a href="/" class="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text transition-colors mb-8">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back to home
+    </a>
+
+    {/* Cover image */}
+    <div class="w-full aspect-[344/547] md:aspect-[873/590] overflow-hidden rounded-2xl bg-border mb-8">
+      {coverDesktop && (
+        <img
+          src={coverDesktop}
+          alt={`${title} cover`}
+          class="hidden md:block w-full h-full object-cover"
+        />
+      )}
+      <img
+        src={coverMobile}
+        alt={`${title} cover`}
+        class={`${coverDesktop ? 'md:hidden' : ''} w-full h-full object-cover`}
+      />
+    </div>
+
+    {/* Header */}
+    <header class="mb-10">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{title}</h1>
+      <p class="text-lg text-text-muted leading-relaxed mb-6">{description}</p>
+
+      {/* Tags */}
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.map((tag) => (
+          <span class="text-xs px-3 py-1 rounded-full bg-bg text-text-muted border border-border">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {/* Metrics */}
+      <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-text-muted">
+        {metrics.map((m) => (
+          <li>
+            <span class="font-medium text-text">{m.label}:</span>{' '}
+            <span>{m.value}</span>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    {/* Content */}
+    <article class="prose prose-neutral max-w-none">
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

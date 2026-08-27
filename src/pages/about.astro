@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+---
+
+<BaseLayout title="Sobre mí — Alan Valencia">
+  <Navbar />
+  <main class="mx-auto max-w-[1200px] px-6 py-20 min-h-[60vh]">
+    <h1 class="text-4xl font-bold mb-6">Sobre mí</h1>
+    <p class="text-text-muted text-lg mb-8">
+      Soy Alan Valencia — Software Developer con base en Alicante, España. Combino desarrollo de software con conocimientos de marketing para crear productos que no solo funcionan, sino que generan resultados.
+    </p>
+
+    <div class="mt-12 space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Stack técnico</h2>
+        <div class="flex flex-wrap gap-3">
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">React</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">Angular</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">JavaScript / TypeScript</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">Java / Kotlin</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">Python</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">Node.js</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">SQL / NoSQL</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">Docker</span>
+          <span class="bg-bg border border-border rounded-full px-4 py-2 text-sm">WordPress / CMS</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Lo que hago</h2>
+        <p class="text-text-muted text-lg">
+          Me especializo en frontend con React y Angular, pero mi enfoque está migrando hacia el backend con Java y Python. He construido de todo: web apps, APIs, automatizaciones, dashboards y sitios estáticos. Mi ventaja es que entiendo tanto el código como el marketing — sé cómo construir un producto y sé por qué debería existir.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Lo que me diferencia</h2>
+        <p class="text-text-muted text-lg">
+          No soy solo un developer que ejecuta tickets. Entiendo de negocio, de embudo de conversión y de experiencia de usuario. Cuando construyo algo, pienso en quién lo usa, por qué lo usa y cómo hacer que vuelva.
+        </p>
+      </div>
+    </div>
+
+    <div id="resume" class="mt-16">
+      <h2 class="text-2xl font-bold mb-4">CV</h2>
+      <a
+        href="/Alan Smith Valencia Izquierdo - CV 2026-08-26-1.pdf"
+        download
+        class="inline-flex items-center gap-2 bg-text text-bg px-8 py-3 rounded-full text-sm font-medium hover:bg-text/80 transition-colors"
+      >
+        Descargar CV
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

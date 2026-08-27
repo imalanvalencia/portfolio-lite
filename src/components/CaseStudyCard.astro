@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  metrics: { label: string; value: string }[];
+  href: string;
+  coverMobile: string;
+  coverDesktop?: string;
+}
+
+const { title, description, tags, metrics, href, coverMobile, coverDesktop } = Astro.props;
+---
+
+<a href={href} class="block group w-full">
+  <article class="relative overflow-hidden rounded-2xl transition-transform duration-300 cursor-pointer group-hover:-translate-y-1">
+    {/* Image — responsive aspect ratio */}
+    <div class="relative w-full aspect-[344/547] md:aspect-[873/590] overflow-hidden bg-border rounded-2xl">
+      {coverDesktop && (
+        <img
+          src={coverDesktop}
+          alt={`${title} — ${description}`}
+          class="hidden md:block w-full h-full object-cover"
+          loading="lazy"
+        />
+      )}
+      <img
+        src={coverMobile}
+        alt={`${title} — ${description}`}
+        class={`${coverDesktop ? 'md:hidden' : ''} w-full h-full object-cover`}
+        loading="lazy"
+      />
+    </div>
+
+    {/* Text content below image */}
+    <div class="mt-5">
+      <h3 class="text-2xl font-bold mb-2">{title}</h3>
+      <p class="text-text-muted text-base leading-relaxed mb-4">{description}</p>
+
+      {/* Tags as list */}
+      <ul class="flex flex-wrap gap-x-2 gap-y-1 text-sm text-text-muted mb-3">
+        {tags.map((tag) => (
+          <li class="after:content-['·'] after:ml-2 last:after:content-none">{tag}</li>
+        ))}
+      </ul>
+
+      {/* Metrics as list */}
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
+        {metrics.map((m) => (
+          <li>
+            <span class="font-medium text-text">{m.label}:</span>{' '}
+            <span>{m.value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</a>

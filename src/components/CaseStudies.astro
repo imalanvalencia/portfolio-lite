@@ -1,0 +1,90 @@
+---
+import CaseStudyCard from "./CaseStudyCard.astro";
+
+const featured = [
+  {
+    title: "Paytm Bonds App",
+    description: "Bonds in India had high barrier to entry. Created a visual language and design system that made bonds as intuitive as stocks.",
+    tags: ["Product Design", "Design System", "Visual Design"],
+    metrics: [
+      { label: "Timeline", value: "16 months" },
+      { label: "Conversions", value: "+12%" },
+      { label: "User Satisfaction", value: "Strong!" },
+    ],
+    href: "/case-study/paytm-bonds",
+    coverMobile: "/images/paytm-cover-mobile.svg",
+    coverDesktop: "/images/paytm-cover-desktop.svg",
+  },
+  {
+    title: "Paytm Bonds Campaign",
+    description: "Bonds was a category nobody had bought. Designed the launch campaign across both Paytm apps — awareness, launch and conversion — as one funnel, not one ad.",
+    tags: ["Campaign Design", "Visual Communication", "Growth Design", "Art Direction"],
+    metrics: [
+      { label: "Timeline", value: "3 months" },
+      { label: "CTR", value: "2.4x (5% → 12%)" },
+      { label: "Creatives tested", value: "500+ on 20+ properties" },
+    ],
+    href: "/case-study/paytm-bonds-campaign",
+    coverMobile: "/images/bonds-campaign-cover-mobile.svg",
+    coverDesktop: "/images/bonds-campaign-cover-desktop.svg",
+  },
+  {
+    title: "ancestra AI",
+    description: "Health data was fragmented and impersonal. Created a conversational AI that makes inherited patterns visible and actionable.",
+    tags: ["Conversational Design"],
+    metrics: [
+      { label: "Timeline", value: "4 weeks" },
+      { label: "Grade", value: "4.3 GPA" },
+    ],
+    href: "/case-study/ancestra-ai",
+    coverMobile: "/images/ancestra-cover-mobile.svg",
+    coverDesktop: "/images/ancestra-cover-desktop.svg",
+  },
+];
+
+const otherProjects = [
+  {
+    title: "Toniq AI",
+    description: "Virtual networking was spatially broken. Designed a 2D event platform and AI layer that gives people context, conversation, and connection.",
+    tags: ["AI-Assisted", "Spatial UX", "Product Design"],
+    metrics: [
+      { label: "Grade", value: "4.3 (A+)" },
+      { label: "User responses", value: "20" },
+      { label: "Token variables", value: "500+" },
+    ],
+    href: "/case-study/toniq-ai",
+    coverMobile: "/images/toniq-cover-mobile-v3.svg",
+  },
+  {
+    title: "Shi+ne",
+    description: "A productivity desk companion that celebrates every Notion task you finish. Smart object built on ESP32, a touch LCD, and a servo-driven flower.",
+    tags: ["Smart Object", "Interaction Design", "Prototyping", "UX Design"],
+    metrics: [
+      { label: "Timeline", value: "Spring 2026 · 3 weeks" },
+      { label: "Team", value: "Alan Valencia + Neha Sedaye" },
+      { label: "Stack", value: "ESP32V2 · Touch LCD · Servo · Notion API" },
+    ],
+    href: "/case-study/shine",
+    coverMobile: "/images/shine-cover-mobile-v2.svg",
+  },
+];
+---
+
+<section id="case-studies" class="mx-auto max-w-[873px] px-6 py-20">
+  {/* Featured case studies — full width, stacked */}
+  <div class="flex flex-col items-center gap-16">
+    {featured.map((study) => (
+      <CaseStudyCard {...study} />
+    ))}
+  </div>
+
+  {/* Other Projects */}
+  <div class="mt-24">
+    <h2 class="text-3xl font-bold mb-10">Other Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {otherProjects.map((study) => (
+        <CaseStudyCard {...study} />
+      ))}
+    </div>
+  </div>
+</section>

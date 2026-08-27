@@ -1,0 +1,37 @@
+---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+---
+
+<CaseStudyLayout
+  title="Shi+ne"
+  description="A productivity desk companion that celebrates every Notion task you finish. Smart object built on ESP32, a touch LCD, and a servo-driven flower."
+  coverMobile="/images/shine-cover-mobile-v2.svg"
+  tags={["Smart Object", "Interaction Design", "Prototyping", "UX Design"]}
+  metrics={[
+    { label: "Timeline", value: "Spring 2026 · 3 weeks" },
+    { label: "Team", value: "Alan Valencia + Neha Sedaye" },
+    { label: "Stack", value: "ESP32V2 · Touch LCD · Servo · Notion API" },
+  ]}
+>
+  <h2>The Concept</h2>
+  <p>
+    A productivity desk companion that celebrates every Notion task you finish.
+    Shi+ne brings joy to task completion with a physical flower that blooms
+    when you check off items.
+  </p>
+
+  <h2>How It Works</h2>
+  <p>
+    Built on ESP32V2 with a touch LCD and servo-driven flower. Connects to
+    the Notion API to track task completion and triggers the flower animation
+    as a delightful reward.
+  </p>
+
+  <h2>Tech Stack</h2>
+  <ul>
+    <li>ESP32V2 microcontroller</li>
+    <li>Touch LCD display</li>
+    <li>Servo motor for flower animation</li>
+    <li>Notion API integration</li>
+  </ul>
+</CaseStudyLayout>
